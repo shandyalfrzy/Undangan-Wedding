@@ -458,7 +458,7 @@
             const container = document.getElementById('rsvp-comments');
             container.innerHTML = '<p class="rsvp-empty">Memuat ucapan...</p>';
             try {
-                if(scriptURL === 'https://script.google.com/macros/s/AKfycbyWRNqqJJDaIaxtia5FkiIBlY5QzEkR2D-lhjs3SGnar0U7aAIimv3bQglj0qQaeD1E/exec') {
+                if (scriptURL === '' || scriptURL.includes('URL_SCRIPT_GOOGLE_SHEETS_ANDA')) {
                      container.innerHTML = '<p class="rsvp-empty">URL Script belum diatur. Menampilkan data lokal (sementara).</p>';
                      globalComments = JSON.parse(localStorage.getItem('rsvp-comments') || '[]');
                      renderComments(globalComments);
@@ -532,7 +532,7 @@
                 date: new Date().toISOString()
             };
 
-            if (scriptURL === 'URL_SCRIPT_GOOGLE_SHEETS_ANDA') {
+            if (scriptURL === '' || scriptURL.includes('URL_SCRIPT_GOOGLE_SHEETS_ANDA')) {
                 // Fallback to local storage if URL is not set
                 const comments = JSON.parse(localStorage.getItem('rsvp-comments') || '[]');
                 comments.unshift(newComment);
