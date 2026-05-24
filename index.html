@@ -448,15 +448,31 @@
     </script>
 
     <script>
-        // RSVP
-        function getComments() {
-            return JSON.parse(localStorage.getItem('rsvp-comments') || '[]');
-        }
+        // RSVP Integrasi Google Sheets
+        // GANTI URL_SCRIPT_GOOGLE_SHEETS_ANDA dengan URL Web App dari Google Apps Script
+        const scriptURL = 'https://script.google.com/macros/s/AKfycbyWRNqqJJDaIaxtia5FkiIBlY5QzEkR2D-lhjs3SGnar0U7aAIimv3bQglj0qQaeD1E/exec';
+        
+        let globalComments = [];
 
-        function saveComment(comment) {
-            const comments = getComments();
-            comments.unshift(comment);
-            localStorage.setItem('rsvp-comments', JSON.stringify(comments));
+        async function fetchComments() {
+            const container = document.getElementById('rsvp-comments');
+            container.innerHTML = '<p class="rsvp-empty">Memuat ucapan...</p>';
+            try {
+                if(scriptURL === 'https://script.google.com/macros/s/AKfycbyWRNqqJJDaIaxtia5FkiIBlY5QzEkR2D-lhjs3SGnar0U7aAIimv3bQglj0qQaeD1E/exec') {
+                     container.innerHTML = '<p class="rsvp-empty">URL Script belum diatur. Menampilkan data lokal (sementara).</p>';
+                     globalComments = JSON.parse(localStorage.getItem('rsvp-comments') || '[]');
+                     renderComments(globalComments);
+                } else {
+                    const response = await fetch(scriptURL);
+                    const data = await response.json();
+                    // Google Apps Script akan mereturn data berupa array object
+                    globalComments = data.reverse(); // data terbaru di atas
+                    renderComments(globalComments);
+                }
+            } catch (error) {
+                console.error('Error fetching comments:', error);
+                container.innerHTML = '<p class="rsvp-empty">Gagal memuat ucapan.</p>';
+            }
         }
 
         function timeAgo(dateStr) {
@@ -476,9 +492,8 @@
             return 'badge-ragu';
         }
 
-        function renderComments() {
+        function renderComments(comments) {
             const container = document.getElementById('rsvp-comments');
-            const comments = getComments();
             if (comments.length === 0) {
                 container.innerHTML = '<p class="rsvp-empty">Belum ada ucapan. Jadilah yang pertama!</p>';
                 return;
@@ -495,26 +510,67 @@
             `).join('');
         }
 
-        document.getElementById('rsvp-form').addEventListener('submit', function(e) {
+        document.getElementById('rsvp-form').addEventListener('submit', async function(e) {
             e.preventDefault();
+            const btnSubmit = this.querySelector('button[type="submit"]');
+            const originalBtnText = btnSubmit.innerHTML;
+            
             const name = document.getElementById('rsvp-name').value.trim();
             const attendance = document.querySelector('input[name="attendance"]:checked')?.value;
             const message = document.getElementById('rsvp-message').value.trim();
 
             if (!name || !attendance) return;
 
-            saveComment({
+            // Loading state
+            btnSubmit.innerHTML = '<span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span> Mengirim...';
+            btnSubmit.disabled = true;
+
+            const newComment = {
                 name,
                 attendance,
                 message,
                 date: new Date().toISOString()
-            });
+            };
 
-            this.reset();
-            renderComments();
+            if (scriptURL === 'URL_SCRIPT_GOOGLE_SHEETS_ANDA') {
+                // Fallback to local storage if URL is not set
+                const comments = JSON.parse(localStorage.getItem('rsvp-comments') || '[]');
+                comments.unshift(newComment);
+                localStorage.setItem('rsvp-comments', JSON.stringify(comments));
+                globalComments = comments;
+                this.reset();
+                renderComments(globalComments);
+                btnSubmit.innerHTML = originalBtnText;
+                btnSubmit.disabled = false;
+                alert('Pesan tersimpan secara lokal karena Script URL belum diatur.');
+                return;
+            }
+
+            try {
+                // Post to Google Apps Script
+                const formData = new FormData();
+                formData.append('name', name);
+                formData.append('attendance', attendance);
+                formData.append('message', message);
+                formData.append('date', newComment.date);
+
+                await fetch(scriptURL, { method: 'POST', body: formData });
+                
+                // Update UI directly for fast feedback
+                globalComments.unshift(newComment);
+                renderComments(globalComments);
+                this.reset();
+            } catch (error) {
+                console.error('Error saving comment:', error);
+                alert('Gagal mengirim pesan. Silakan coba lagi.');
+            } finally {
+                btnSubmit.innerHTML = originalBtnText;
+                btnSubmit.disabled = false;
+            }
         });
 
-        renderComments();
+        // Initial fetch
+        fetchComments();
     </script>
 
     <script>
