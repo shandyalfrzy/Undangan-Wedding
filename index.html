@@ -1,0 +1,550 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Dina & Aji Wedding</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Sacramento&family=Work+Sans:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+
+    <!-- Simply Countdown -->
+    <link rel="stylesheet" href="countdown/default.css">
+    <script src="countdown/simplyCountdown.umd.js"></script>
+
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+
+    <link rel="stylesheet" href="style.css">
+    </head>
+
+<body>
+    <section id="hero" class="hero w-100 h-100 p-3 mx-auto text-center d-flex justify-content-center align-items-center text-white">
+        <main>
+            <h4>Kepada Bapak/Ibu/Saudara/i,</h4>
+            <h1>Dina & Aji</h1>
+            <p>Akan melangsungkan resepsi pernikahan dalam:</p>
+            <div class="simply-countdown"></div>
+            <button onclick="openInvitation()" class="btn btn-lg mt-4" id="btn-open">Lihat Undangan</button>    
+
+        </main>
+    </section>
+
+    <nav class="navbar navbar-expand-md bg-transparent sticky-top mynavbar">
+        <div class="container">
+            <a class="navbar-brand" href="#">Wedding</a>
+            <button class="navbar-toggler border-0" type="button" data-bs-toggle="offcanvas" data-bs-target="#offcanvasNavbar" aria-controls="offcanvasNavbar" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="offcanvas offcanvas-end" tabindex="-1" id="offcanvasNavbar" aria-labelledby="offcanvasNavbarLabel">
+            <div class="offcanvas-header">
+                <h5 class="offcanvas-title" id="offcanvasNavbarLabel">Wedding</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+            </div>
+            <div class="offcanvas-body">
+                <div class="navbar-nav ms-auto">
+                    <a class="nav-link " href="#home">Home</a>
+                    <a class="nav-link" href="#info">Info</a>
+                    <a class="nav-link" href="#gallery">Gallery</a>
+                    <a class="nav-link" href="#gifts">Gifts</a>
+                    <a class="nav-link" href="#rsvp">RSVP</a>
+                </div>
+            </div>
+        </div>
+    </div>
+    </nav>
+
+    <section id="home" class="home">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-md-8 text-center">
+                    <h2>Acara Pernikahan</h2>
+                    <h3>Diselengarakan pada 28 Mei 2026 di Karang Anyar, Lampung Selatan, Lampung</h3>
+                    <p>
+                        Oleh karena itu, dengan segala hormat, kami bermaksud mengundang Bapak/Ibu/Saudara/i untuk hadir dan memberikan restu pada acara pernikahan kami.  
+                    </p>
+                </div>
+            </div>
+
+            <div class="row couple">
+                <div class="col-lg-6">
+                    <div class="row">
+                        <div class="col-8 text-end">
+                            <h3>Selvia Ayu Triandina</h3>
+                            <p>Putri Ke-3 Dari<br>Bapak (Alm.) Bambang Prayitno<br>dan<br>Ibu Sunarni</p>
+                        </div>
+                        <div class="col-4"> 
+                            <img src="img/dina.jpeg" alt="Dina" class="img-responsive rounded-circle">
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="row">
+                        <div class="col-4"> 
+                            <img src="img/aji.jpeg" alt="Dina" class="img-responsive rounded-circle">
+                        </div>
+                        <div class="col-8">
+                            <h3>Tri Aji Saputra</h3>
+                            <p>Putra Ke-3 Dari<br>Bapak Bambang Adi Santo<br>dan<br>Ibu Sudiatun</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="info" class="info">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-md-8 col-11 text-center mb-4">
+                    <h2>Informasi Acara</h2>
+                    <p class="description">Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir untuk memberikan doa restu.</p>
+                </div>
+            </div>
+
+            <div class="row justify-content-center g-4">
+                <div class="col-md-5 col-12">
+                    <div class="info-card">
+                        <h3>Akad Nikah</h3>
+                        <table class="table table-borderless table-sm info-table">
+                            <tr>
+                                <td><i class="bi bi-calendar3"></i></td>
+                                <td>Kamis, 28 Mei 2026</td>
+                            </tr>
+                            <tr>
+                                <td><i class="bi bi-clock"></i></td>
+                                <td>09.00 WIB s.d. 10.00 WIB</td>
+                            </tr>
+                            <tr>
+                                <td><i class="bi bi-geo-alt"></i></td>
+                                <td>Karang Anyar Dusun 1B</td>
+                            </tr>
+                        </table>
+                        <p>Saat acara akad diharapkan untuk kondusif menjaga kekhidmatan acara dan kekhusyuan seluruh presepsi  </p>
+                    </div>
+                </div>
+
+                <div class="col-md-5 col-12">
+                    <div class="info-card">
+                        <h3>Resepsi</h3>
+                        <table class="table table-borderless table-sm info-table">
+                            <tr>
+                                <td><i class="bi bi-calendar3"></i></td>
+                                <td>Kamis, 28 Mei 2026</td>
+                            </tr>
+                            <tr>
+                                <td><i class="bi bi-clock"></i></td>
+                                <td>10.00 WIB s.d. Selesai</td>
+                            </tr>
+                            <tr>
+                                <td><i class="bi bi-geo-alt"></i></td>
+                                <td>Di kediaman mempelai pria<br>Karang Anyar Dusun 1B</td>
+                            </tr>
+                        </table>
+                        <p>Saat acara akad diharapkan untuk kondusif menjaga kekhidmatan acara dan kekhusyuan seluruh presepsi  </p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row justify-content-center mt-5">
+                <div class="col-md-8 col-12 text-center">
+                    <iframe 
+                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3971.8!2d105.5!3d-5.4!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zNcKwMjQnMDAuMCJTIDEwNcKwMzAnMDAuMCJF!5e0!3m2!1sid!2sid!4v1" 
+                        class="map-iframe"
+                        allowfullscreen="" 
+                        loading="lazy" 
+                        referrerpolicy="no-referrer-when-downgrade">
+                    </iframe>
+                    <a href="https://maps.app.goo.gl/J9vT49ByCA1ZqM6f8?g_st=ic" target="_blank" class="btn btn-action mt-4">
+                        <i class="bi bi-map"></i> Buka Google Maps
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="gallery" class="gallery">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-md-8 col-11 text-center mb-4">
+                    <h2>Gallery Prewedding</h2>
+                </div>
+            </div>
+            <div class="row row-cols-3 row-cols-md-4 row-cols-lg-6 g-2">
+                <div class="col"><img src="img/1.jpeg" alt="Prewedding 1" class="gallery-img" onclick="openLightbox(0)"></div>
+                <div class="col"><img src="img/2.jpeg" alt="Prewedding 2" class="gallery-img" onclick="openLightbox(1)"></div>
+                <div class="col"><img src="img/3.jpeg" alt="Prewedding 3" class="gallery-img" onclick="openLightbox(2)"></div>
+                <div class="col"><img src="img/4.jpeg" alt="Prewedding 4" class="gallery-img" onclick="openLightbox(3)"></div>
+                <div class="col"><img src="img/5.jpeg" alt="Prewedding 5" class="gallery-img" onclick="openLightbox(4)"></div>
+                <div class="col"><img src="img/6.jpeg" alt="Prewedding 6" class="gallery-img" onclick="openLightbox(5)"></div>
+                <div class="col"><img src="img/7.jpeg" alt="Prewedding 7" class="gallery-img" onclick="openLightbox(6)"></div>
+                <div class="col"><img src="img/8.jpeg" alt="Prewedding 8" class="gallery-img" onclick="openLightbox(7)"></div>
+                <div class="col"><img src="img/9.jpeg" alt="Prewedding 9" class="gallery-img" onclick="openLightbox(8)"></div>
+                <div class="col"><img src="img/10.jpeg" alt="Prewedding 10" class="gallery-img" onclick="openLightbox(9)"></div>
+                <div class="col"><img src="img/11.jpeg" alt="Prewedding 11" class="gallery-img" onclick="openLightbox(10)"></div>
+                <div class="col"><img src="img/12.jpeg" alt="Prewedding 12" class="gallery-img" onclick="openLightbox(11)"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Lightbox Overlay -->
+    <div id="lightbox" class="lightbox-overlay" onclick="closeLightboxOutside(event)">
+        <button class="lightbox-close" onclick="closeLightbox()">&times;</button>
+        <button class="lightbox-prev" onclick="slideLightbox(-1)"><i class="bi bi-chevron-left"></i></button>
+        <img id="lightbox-img" src="" alt="Preview">
+        <button class="lightbox-next" onclick="slideLightbox(1)"><i class="bi bi-chevron-right"></i></button>
+    </div>
+
+    <!-- Audio & Music Toggle -->
+    <audio id="backsound" loop>
+        <source src="audio/backsound.mp3" type="audio/mpeg">
+    </audio>
+    <button id="music-toggle" class="music-toggle" onclick="toggleMusic()" style="display:none;">
+        <i class="bi bi-music-note-beamed"></i>
+    </button>
+
+    <section id="gifts" class="gifts">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-md-8 col-11 text-center mb-4">
+                    <h2>Kirim Hadiah</h2>
+                    <p class="description">Kehadiran dan doa restu Anda adalah hadiah terindah bagi kami. Namun jika memberi adalah ungkapan tulus dari hati, kami menyediakan informasi berikut untuk memudahkan.</p>
+                </div>
+            </div>
+
+            <div class="row justify-content-center g-3">
+                <div class="col-md-4 col-10">
+                    <div class="gift-card">
+                        <div class="gift-bank"><i class="bi bi-bank"></i> Bank Mandiri</div>
+                        <p class="gift-name">a/n Selvia Ayu Triandina</p>
+                        <div class="gift-number">
+                            <span id="mandiri-num">1140029085183</span>
+                            <button class="btn-copy" onclick="copyText('mandiri-num', this)">
+                                <i class="bi bi-clipboard"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 col-10">
+                    <div class="gift-card">
+                        <div class="gift-bank"><i class="bi bi-bank"></i> BCA</div>
+                        <p class="gift-name">a/n Tri Aji Saputra</p>
+                        <div class="gift-number">
+                            <span id="bca-num">2941055798</span>
+                            <button class="btn-copy" onclick="copyText('bca-num', this)">
+                                <i class="bi bi-clipboard"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 col-10">
+                    <div class="gift-card">
+                        <div class="gift-bank"><i class="bi bi-wallet2"></i> iSaku</div>
+                        <p class="gift-name">a/n Tri Aji Saputra</p>
+                        <div class="gift-number">
+                            <span id="isaku-num">089681132180</span>
+                            <button class="btn-copy" onclick="copyText('isaku-num', this)">
+                                <i class="bi bi-clipboard"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row justify-content-center mt-4">
+                <div class="col-md-6 col-10">
+                    <div class="gift-card text-center">
+                        <div class="gift-bank"><i class="bi bi-gift"></i> Kirim Kado</div>
+                        <p class="gift-address">Karang Anyar Dusun 1B</p>
+                        <button class="btn-copy-address" onclick="copyAddress(this)">
+                            <i class="bi bi-clipboard"></i> Salin Alamat
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="rsvp" class="rsvp">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-md-8 col-11 text-center mb-4">
+                    <h2>Konfirmasi Kehadiran</h2>
+                    <p class="description">Mohon konfirmasi kehadiran Anda agar kami dapat mempersiapkan acara dengan lebih baik.</p>
+                </div>
+            </div>
+
+            <div class="row justify-content-center">
+                <div class="col-md-6 col-11">
+                    <form id="rsvp-form" class="rsvp-form">
+                        <div class="mb-3">
+                            <label for="rsvp-name" class="form-label">Nama</label>
+                            <input type="text" class="form-control" id="rsvp-name" placeholder="Nama lengkap" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Konfirmasi Kehadiran</label>
+                            <div class="rsvp-radio-group">
+                                <label class="rsvp-radio">
+                                    <input type="radio" name="attendance" value="Hadir" required>
+                                    <span><i class="bi bi-check-circle"></i> Hadir</span>
+                                </label>
+                                <label class="rsvp-radio">
+                                    <input type="radio" name="attendance" value="Tidak Hadir">
+                                    <span><i class="bi bi-x-circle"></i> Tidak Hadir</span>
+                                </label>
+                                <label class="rsvp-radio">
+                                    <input type="radio" name="attendance" value="Masih Ragu">
+                                    <span><i class="bi bi-question-circle"></i> Masih Ragu</span>
+                                </label>
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label for="rsvp-message" class="form-label">Ucapan & Doa</label>
+                            <textarea class="form-control" id="rsvp-message" rows="3" placeholder="Tuliskan ucapan dan doa untuk kedua mempelai..."></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-rsvp w-100">
+                            <i class="bi bi-send"></i> Kirim
+                        </button>
+                    </form>
+                </div>
+            </div>
+
+            <div class="row justify-content-center mt-5">
+                <div class="col-md-6 col-11">
+                    <h5 class="rsvp-comments-title"><i class="bi bi-chat-heart"></i> Ucapan & Doa</h5>
+                    <div id="rsvp-comments" class="rsvp-comments">
+                        <!-- Comments will be rendered here -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+        crossorigin="anonymous"></script>
+
+    <script>
+        simplyCountdown('.simply-countdown', {
+        year: 2026, // Target year (required)
+        month: 5, // Target month [1-12] (required)
+        day: 28, // Target day [1-31] (required)
+        hours: 9, // Target hour [0-23], default: 0
+        words: { // Custom labels, with lambda for plurals
+            days: { root: 'hari', lambda: (root, n) => n > 1 ? root + '' : root },
+            hours: { root: 'jam', lambda: (root, n) => n > 1 ? root + '' : root },
+            minutes: { root: 'menit', lambda: (root, n) => n > 1 ? root + '' : root },
+            seconds: { root: 'detik', lambda: (root, n) => n > 1 ? root + '' : root }
+        }
+        });
+    </script>
+
+    <script>
+        const hamburger = document.querySelector(".navbar-toggler");
+        const stickyTop = document.querySelector(".sticky-top");
+
+        hamburger.addEventListener("click", function() {
+            stickyTop.style.overflow = "visible";
+        });
+
+        const offcanvas = document.querySelector(".offcanvas");
+        offcanvas.addEventListener("hidden.bs.offcanvas", function() {
+            stickyTop.style.overflow = "hidden";
+        });
+    </script>
+
+    <script>
+        // Lightbox
+        const galleryImages = [
+            'img/1.jpeg','img/2.jpeg','img/3.jpeg','img/4.jpeg',
+            'img/5.jpeg','img/6.jpeg','img/7.jpeg','img/8.jpeg',
+            'img/9.jpeg','img/10.jpeg','img/11.jpeg','img/12.jpeg'
+        ];
+        let currentIndex = 0;
+
+        function openLightbox(index) {
+            currentIndex = index;
+            const lightbox = document.getElementById('lightbox');
+            const img = document.getElementById('lightbox-img');
+            img.src = galleryImages[currentIndex];
+            lightbox.classList.add('active');
+            // trigger fade+scale in
+            requestAnimationFrame(() => img.classList.add('show'));
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeLightbox() {
+            const img = document.getElementById('lightbox-img');
+            img.classList.remove('show');
+            setTimeout(() => {
+                document.getElementById('lightbox').classList.remove('active');
+                document.body.style.overflow = '';
+            }, 250);
+        }
+
+        function closeLightboxOutside(e) {
+            if (e.target === document.getElementById('lightbox')) {
+                closeLightbox();
+            }
+        }
+
+        function slideLightbox(dir) {
+            const img = document.getElementById('lightbox-img');
+            img.classList.remove('show');
+            setTimeout(() => {
+                currentIndex += dir;
+                if (currentIndex < 0) currentIndex = galleryImages.length - 1;
+                if (currentIndex >= galleryImages.length) currentIndex = 0;
+                img.src = galleryImages[currentIndex];
+                img.onload = () => img.classList.add('show');
+            }, 200);
+        }
+
+        // Keyboard navigation
+        document.addEventListener('keydown', function(e) {
+            const lightbox = document.getElementById('lightbox');
+            if (!lightbox.classList.contains('active')) return;
+            if (e.key === 'ArrowLeft') slideLightbox(-1);
+            if (e.key === 'ArrowRight') slideLightbox(1);
+            if (e.key === 'Escape') closeLightbox();
+        });
+
+        // Touch swipe
+        let touchStartX = 0;
+        document.getElementById('lightbox').addEventListener('touchstart', function(e) {
+            touchStartX = e.changedTouches[0].screenX;
+        });
+        document.getElementById('lightbox').addEventListener('touchend', function(e) {
+            const diff = e.changedTouches[0].screenX - touchStartX;
+            if (Math.abs(diff) > 50) {
+                slideLightbox(diff > 0 ? -1 : 1);
+            }
+        });
+    </script>
+
+    <script>
+        // Copy to clipboard
+        function copyText(id, btn) {
+            const text = document.getElementById(id).textContent;
+            navigator.clipboard.writeText(text);
+            const icon = btn.querySelector('i');
+            icon.className = 'bi bi-clipboard-check';
+            setTimeout(() => icon.className = 'bi bi-clipboard', 1500);
+        }
+
+        function copyAddress(btn) {
+            navigator.clipboard.writeText('Karang Anyar Dusun 1B');
+            const icon = btn.querySelector('i');
+            icon.className = 'bi bi-clipboard-check';
+            btn.innerHTML = '<i class="bi bi-clipboard-check"></i> Tersalin!';
+            setTimeout(() => {
+                btn.innerHTML = '<i class="bi bi-clipboard"></i> Salin Alamat';
+            }, 1500);
+        }
+    </script>
+
+    <script>
+        // RSVP
+        function getComments() {
+            return JSON.parse(localStorage.getItem('rsvp-comments') || '[]');
+        }
+
+        function saveComment(comment) {
+            const comments = getComments();
+            comments.unshift(comment);
+            localStorage.setItem('rsvp-comments', JSON.stringify(comments));
+        }
+
+        function timeAgo(dateStr) {
+            const diff = Date.now() - new Date(dateStr).getTime();
+            const mins = Math.floor(diff / 60000);
+            if (mins < 1) return 'Baru saja';
+            if (mins < 60) return mins + ' menit lalu';
+            const hrs = Math.floor(mins / 60);
+            if (hrs < 24) return hrs + ' jam lalu';
+            const days = Math.floor(hrs / 24);
+            return days + ' hari lalu';
+        }
+
+        function badgeClass(status) {
+            if (status === 'Hadir') return 'badge-hadir';
+            if (status === 'Tidak Hadir') return 'badge-tidak';
+            return 'badge-ragu';
+        }
+
+        function renderComments() {
+            const container = document.getElementById('rsvp-comments');
+            const comments = getComments();
+            if (comments.length === 0) {
+                container.innerHTML = '<p class="rsvp-empty">Belum ada ucapan. Jadilah yang pertama!</p>';
+                return;
+            }
+            container.innerHTML = comments.map(c => `
+                <div class="rsvp-comment">
+                    <div class="rsvp-comment-header">
+                        <strong>${c.name}</strong>
+                        <span class="rsvp-badge ${badgeClass(c.attendance)}">${c.attendance}</span>
+                    </div>
+                    ${c.message ? `<p class="rsvp-comment-text">${c.message}</p>` : ''}
+                    <small class="rsvp-comment-time">${timeAgo(c.date)}</small>
+                </div>
+            `).join('');
+        }
+
+        document.getElementById('rsvp-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const name = document.getElementById('rsvp-name').value.trim();
+            const attendance = document.querySelector('input[name="attendance"]:checked')?.value;
+            const message = document.getElementById('rsvp-message').value.trim();
+
+            if (!name || !attendance) return;
+
+            saveComment({
+                name,
+                attendance,
+                message,
+                date: new Date().toISOString()
+            });
+
+            this.reset();
+            renderComments();
+        });
+
+        renderComments();
+    </script>
+
+    <script>
+        // Scroll lock & music
+        document.body.style.overflow = 'hidden';
+
+        function openInvitation() {
+            document.body.style.overflow = '';
+            document.getElementById('btn-open').closest('section').style.display = 'none';
+            document.getElementById('backsound').play();
+            document.getElementById('music-toggle').style.display = 'flex';
+            document.querySelector('.mynavbar').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        let musicPlaying = true;
+        function toggleMusic() {
+            const audio = document.getElementById('backsound');
+            const icon = document.querySelector('#music-toggle i');
+            if (musicPlaying) {
+                audio.pause();
+                icon.className = 'bi bi-music-note-beamed';
+                document.getElementById('music-toggle').classList.add('paused');
+            } else {
+                audio.play();
+                icon.className = 'bi bi-music-note-beamed';
+                document.getElementById('music-toggle').classList.remove('paused');
+            }
+            musicPlaying = !musicPlaying;
+        }
+    </script>
+</body>
+
+</html>
